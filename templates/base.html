@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}ResumeMatch AI{% endblock %}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/css/style.css">
+{% block head %}{% endblock %}
+</head>
+<body>
+<nav class="topnav">
+  <a href="/" class="brand">
+    <span class="brand-mark">◈</span> ResumeMatch<span class="brand-accent">.AI</span>
+  </a>
+  <div class="nav-links">
+    <a href="/#jobs">Open Roles</a>
+    {% if request.session.get('is_admin') %}
+      <a href="/admin/dashboard">Admin Panel</a>
+      <a href="/admin/logout" class="nav-btn">Log out</a>
+    {% else %}
+      <a href="/admin/login" class="nav-btn">Recruiter Login</a>
+    {% endif %}
+  </div>
+</nav>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <span>ResumeMatch AI — built with FastAPI + Claude</span>
+</footer>
+</body>
+</html>
